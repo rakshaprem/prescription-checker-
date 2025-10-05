@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prescription Checker</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Load Tesseract BEFORE your script -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@2.1.5/dist/tesseract.min.js"></script>
+  <!-- jsPDF for download PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Prescription Checker</h1>
+      <p class="subtitle">Upload a prescription image to check if the medicines are safe together.</p>
+    </header>
+
+    <section class="upload-section">
+      <div class="upload-box" id="upload-box">
+        <div class="upload-cta">
+          <span class="upload-icon">📄</span>
+          <p class="upload-title">Drag & Drop an image here</p>
+          <p class="upload-sub">or <span class="upload-link">click to choose a file</span></p>
+        </div>
+        <input type="file" id="image-input" accept="image/*" />
+      </div>
+      <button id="scan-btn">Scan Prescription</button>
+    </section>
+
+    <section id="result-box" class="hidden">
+      <div class="panel">
+        <h2>Extracted Text</h2>
+        <pre id="output" class="mono"></pre>
+      </div>
+
+      <div id="detected-meds" class="panel hidden">
+        <h2>Detected Medicines</h2>
+        <ul id="med-list" class="chip-list"></ul>
+      </div>
+
+      <div id="verdict" class="panel hidden"></div>
+
+      <div id="interactions" class="panel hidden">
+        <h2>Interaction Details</h2>
+        <div id="interaction-cards" class="cards"></div>
+      </div>
+
+      <!-- Download PDF Button -->
+      <button id="download-pdf" class="hidden">📄 Download Report</button>
+    </section>
+
+    <button onclick="window.location.href='medbot.html'" id="bot-btn">Open Med Bot 🤖</button>
+
+    <footer>
+      <p class="footnote">Powered by on-device OCR (Tesseract) and RxNav interactions.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
